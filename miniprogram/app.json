@@ -1,0 +1,54 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/templates/templates",
+    "pages/generate/generate",
+    "pages/tools/tools",
+    "pages/records/records",
+    "pages/user/user"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "AI文案生成",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#999",
+    "selectedColor": "#1989fa",
+    "backgroundColor": "#fff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+     "iconPath": "assets/home.png",
+        "selectedIconPath": "assets/home-active.png"
+      },
+      {
+        "pagePath": "pages/templates/templates",
+        "text": "模板",
+      "iconPath": "assets/template.png",
+        "selectedIconPath": "assets/template-active.png"
+      },
+   {
+        "pagePath": "pages/tools/tools",
+        "text": "工具",
+        "iconPath": "assets/tool.png",
+        "selectedIconPath": "assets/tool-active.png"
+    },
+      {
+        "pagePath": "pages/records/records",
+        "text": "记录",
+        "iconPath": "assets/record.png",
+        "selectedIconPath": "assets/record-active.png"
+      },
+      {
+        "pagePath": "pages/user/user",
+      "text": "我的",
+        "iconPath": "assets/user.png",
+        "selectedIconPath": "assets/user-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

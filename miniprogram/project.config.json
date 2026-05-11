@@ -1,0 +1,14 @@
+{
+  "miniprogramRoot": "./",
+  "projectname": "ai-copywriting-generator",
+  "description": "AI文案生成小程序",
+  "appid": "your-appid",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true
+  },
+  "compileType": "miniprogram"
+}

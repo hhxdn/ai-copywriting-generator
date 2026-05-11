@@ -1,0 +1,94 @@
+spring:
+  application:
+    name: ai-copywriting-backend
+
+  profiles:
+    active: dev
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/ai_copywriting?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: ${DB_PASSWORD:root}
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: ${REDIS_PASSWORD:}
+      database: 0
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+          max-wait: -1ms
+
+# MyBatis Plus配置
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.ai.copywriting.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# 服务器配置
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+# JWT配置
+jwt:
+  secret: ${JWT_SECRET:ai-copywriting-secret-key-2026-very-long-secret}
+  expiration: 2592000000  # 30天(毫秒)
+
+# 微信小程序配置
+wechat:
+  appid: ${WECHAT_APPID:your-appid}
+  secret: ${WECHAT_SECRET:your-secret}
+
+# 通义千问配置
+dashscope:
+  api-key: ${DASHSCOPE_API_KEY:your-api-key}
+  model: qwen-plus  # 使用qwen-plus模型
+
+# 业务配置
+business:
+  # 免费用户每日次数
+  free-daily-limit: 5
+  # 新用户赠送次数
+  new-user-bonus: 10
+  # 会员每日次数
+  vip-daily-limit: 200
+  # 看广告获得次数
+  ad-reward-count: 3
+  # 每日看广告上限次数
+  ad-daily-limit: 5
+  # 广告冷却时间(秒)
+  ad-cooldown: 30
+  # 免费用户历史记录保留天数
+  free-history-days: 7
+  # 免费用户收藏上限
+  free-favorite-limit: 20
+  # IP限流(每分钟)
+  ip-rate-limit: 20
+  # 用户限流(每分钟)
+  user-rate-limit: 10
+  # 敏感词过滤开关
+  sensitive-word-filter: true
+
+# 日志配置
+logging:
+  level:
+    com.ai.copywriting: debug
+    org.springframework.security: debug
+  pattern:
+    console: '%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{50} - %msg%n'

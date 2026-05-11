@@ -1,0 +1,33 @@
+<view class="container">
+  <view class="category-tabs">
+    <scroll-view scroll-x class="tabs-scroll">
+      <view class="tab-item {{activeCategory === null ? 'active' : ''}}"
+            bindtap="onCategoryChange" data-id="{{null}}">
+        <text>全部</text>
+    </view>
+      <view class="tab-item {{activeCategory === item.id ? 'active' : ''}}"
+          wx:for="{{categories}}" wx:key="id"
+            bindtap="onCategoryChange" data-id="{{item.id}}">
+        <text>{{item.name}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="template-list">
+    <view class="template-card" wx:for="{{templates}}" wx:key="id"
+          bindtap="onTemplateTap" data-id="{{item.id}}">
+      <view class="template-header">
+        <text class="template-title">{{item.title}}</text>
+        <view class="vip-badge" wx:if="{{item.isVip}}">会员</view>
+      </view>
+      <view class="template-desc">{{item.description}}</view>
+      <view class="template-footer">
+        <text class="use-count">{{item.useCount}}人使用</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{templates.length === 0}}">
+    <text>暂无模板</text>
+  </view>
+</view>

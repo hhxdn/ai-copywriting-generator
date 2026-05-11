@@ -1,0 +1,49 @@
+<view class="container">
+  <view class="user-header" wx:if="{{userInfo}}">
+    <image class="avatar" src="{{userInfo.avatar}}" />
+    <view class="user-info">
+      <text class="nickname">{{userInfo.nickname}}</text>
+      <view class="vip-badge" wx:if="{{isVip}}">
+      <text>会员</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="login-btn" wx:else bindtap="onLogin">
+    <text>点击登录</text>
+  </view>
+
+  <view class="quota-section" wx:if="{{userInfo}}">
+    <view class="quota-item">
+      <text class="quota-num">{{quota.availableCount}}</text>
+      <text class="quota-label">剩余次数</text>
+    </view>
+    <view class="quota-item">
+      <text class="quota-num">{{quota.dailyUsed}}</text>
+      <text class="quota-label">今日已用</text>
+    </view>
+    <view class="quota-item">
+      <text class="quota-num">{{userInfo.totalUsed}}</text>
+      <text class="quota-label">累计使用</text>
+    </view>
+  </view>
+
+  <view class="action-section" wx:if="{{userInfo}}">
+    <view class="action-item" bindtap="onWatchAd" wx:if="{{!isVip}}">
+      <text class="action-icon">📺</text>
+      <text class="action-text">看广告领次数</text>
+      <text class="action-desc">今日已看{{quota.adCountToday}}/5次</text>
+    </view>
+
+    <view class="action-item" bindtap="onOpenVip" wx:if="{{!isVip}}">
+      <text class="action-icon">👑</text>
+      <text class="action-text">开通会员</text>
+      <text class="action-desc">每日200次,无广告</text>
+    </view>
+
+    <view class="action-item" bindtap="onLogout">
+      <text class="action-icon">🚪</text>
+      <text class="action-text">退出登录</text>
+    </view>
+  </view>
+</view>

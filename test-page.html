@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI文案生成 - 接口测试</title>
+    <style>
+      * {
+            margin: 0;
+        padding: 0;
+       box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          min-height: 100vh;
+            padding: 20px;
+        }
+
+      .container {
+            max-width: 1200px;
+          margin: 0 auto;
+        }
+
+        .header {
+       text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+       font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+         padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .card h2 {
+          font-size: 24px;
+            margin-bottom: 20px;
+            color: #333;
+         border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+      }
+
+     .form-group {
+          margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+      }
+
+        .form-group input,
+      .form-group textarea,
+        .form-group select {
+         width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+      .form-group select:focus {
+         outline: none;
+        border-color: #667eea;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .btn {
+        padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+          box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-success {
+            background: #48bb78;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #38a169;
+        }
+
+        .btn:disabled {
+        opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .result {
+            background: #f7fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            white-space: pre-wrap;
+        word-wrap: break-word;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .result.success {
+        border-color: #48bb78;
+            background: #f0fff4;
+        }
+
+        .result.error {
+         border-color: #f56565;
+            background: #fff5f5;
+            color: #c53030;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+          font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .status.online {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+    .status.offline {
+            background: #fed7d7;
+            color: #742a2a;
+      }
+
+        .grid {
+       display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+            padding: 20px;
+       border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-card .value {
+            font-size: 36px;
+            font-weight: bold;
+          margin: 10px 0;
+        }
+
+      .stat-card .label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+        to { transform: rotate(360deg); }
+        }
+
+        .tools-grid {
+      display: grid;
+       grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 15px;
+            margin-top: 20px;
+        }
+
+        .tool-btn {
+       padding: 20px;
+            background: #f7fafc;
+       border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .tool-btn:hover {
+            border-color: #667eea;
+            background: #edf2f7;
+            transform: translateY(-2px);
+        }
+
+        .tool-btn .icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .tool-btn .name {
+            font-weight: 600;
+            color: #333;
+      }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+          <h1>🤖 AI文案生成系统</h1>
+            <p>接口测试与功能演示</p>
+        </div>
+
+        <!-- 系统状态 -->
+        <div class="card">
+        <h2>系统状态</h2>
+            <div id="systemStatus">
+                <span class="status offline">检测中...</span>
+       </div>
+            <div class="grid" style="margin-top: 20px;">
+                <div class="stat-card">
+                  <div class="label">剩余次数</div>
+                    <div class="value" id="availableCount">-</div>
+                </div>
+          <div class="stat-card">
+                    <div class="label">今日已用</div>
+                <div class="value" id="dailyUsed">-</div>
+        </div>
+           <div class="stat-card">
+                    <div class="label">累计使用</div>
+                    <div class="value" id="totalUsed">-</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 模拟登录 -->
+        <div class="card">
+            <h2>1. 用户登录</h2>
+          <div class="form-group">
+                <label>用户昵称</label>
+                <input type="text" id="nickname" value="测试用户" placeholder="输入昵称">
+            </div>
+            <button class="btn btn-primary" onclick="login()">
+             <span id="loginBtn">模拟登录</span>
+          </button>
+          <div id="loginResult" class="result" style="display:none;"></div>
+        </div>
+
+        <!-- 自定义生成 -->
+        <div class="card">
+            <h2>2. 自定义文案生成</h2>
+        <div class="form-group">
+                <label>文案主题</label>
+             <textarea id="customInput" placeholder="例如：写一段关于智能扫地机器人的推广文案，强调静音、大吸力、长续航">写一段关于智能扫地机器人的推广文案，强调静音、大吸力、长续航</textarea>
+            </div>
+            <div class="form-group">
+                <label>文案风格</label>
+                <select id="customStyle">
+                    <option value="正式">正式</option>
+             <option value="活泼" selected>活泼</option>
+                <option value="专业">专业</option>
+            <option value="幽默">幽默</option>
+                    <option value="煽情">煽情</option>
+                </select>
+            </div>
+      <div class="form-group">
+                <label>字数要求</label>
+            <select id="customWordCount">
+             <option value="100">100字</option>
+                    <option value="300" selected>300字</option>
+            <option value="500">500字</option>
+                    <option value="1000">1000字</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" onclick="generateCustom()">
+                <span id="generateBtn">生成文案</span>
+            </button>
+        <div id="customResult" class="result" style="display:none;"></div>
+     </div>
+
+        <!-- AI工具箱 -->
+        <div class="card">
+            <h2>3. AI工具箱</h2>
+         <div class="tools-grid">
+            <div class="tool-btn" onclick="showToolDialog('polish')">
+                    <div class="icon">✨</div>
+                    <div class="name">文案润色</div>
+             </div>
+                <div class="tool-btn" onclick="showToolDialog('expand')">
+              <div class="icon">📝</div>
+                  <div class="name">内容扩写</div>
+                </div>
+                <div class="tool-btn" onclick="showToolDialog('simplify')">
+                    <div class="icon">✂️</div>
+                    <div class="name">内容精简</div>
+                </div>
+                <div class="tool-btn" onclick="showToolDialog('continue')">
+            <div class="icon">➕</div>
+                  <div class="name">智能续写</div>
+                </div>
+                <div class="tool-btn" onclick="showToolDialog('imitate')">
+                    <div class="icon">🔥</div>
+            <div class="name">爆款仿写</div>
+                </div>
+                <div class="tool-btn" onclick="showToolDialog('reduce')">
+                  <div class="icon">🔄</div>
+           <div class="name">内容降重</div>
+                </div>
+                <div class="tool-btn" onclick="showToolDialog('name')">
+                    <div class="icon">💡</div>
+                    <div class="name">智能起名</div>
+             </div>
+                <div class="tool-btn" onclick="showToolDialog('keywords')">
+              <div class="icon">🔑</div>
+            <div class="name">关键词提取</div>
+                </div>
+            </div>
+        <div id="toolDialog" style="display:none; margin-top: 20px;">
+         <div class="form-group">
+                <label id="toolLabel">输入内容</label>
+                <textarea id="toolInput" placeholder="输入要处理的文案内容"></textarea>
+                </div>
+           <div id="toolExtraFields"></div>
+          <button class="btn btn-success" onclick="useTool()">
+                    <span id="toolBtn">执行</span>
+                </button>
+           <div id="toolResult" class="result" style="display:none;"></div>
+       </div>
+        </div>
+
+        <!-- 生成记录 -->
+    <div class="card">
+            <h2>4. 生成记录</h2>
+         <button class="btn btn-primary" onclick="loadRecords()">
+              <span id="recordsBtn">查看记录</span>
+            </button>
+            <div id="recordsResult" class="result" style="display:none;"></div>
+        </div>
+
+        <!-- 看广告领次数 -->
+        <div class="card">
+            <h2>5. 看广告领次数</h2>
+            <p style="margin-bottom: 15px; color: #666;">模拟观看广告，每次可获得3次生成次数</p>
+      <button class="btn btn-success" onclick="watchAd()">
+                <span id="adBtn">观看广告</span>
+            </button>
+            <div id="adResult" class="result" style="display:none;"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8080/api';
+        let token = localStorage.getItem('token') || '';
+        let currentTool = '';
+
+        // 页面加载时检查系统状态
+        window.onload = function() {
+        checkSystemStatus();
+            if (token) {
+                loadUserInfo();
+            }
+        };
+
+        // 检查系统状态
+        async function checkSystemStatus() {
+            try {
+            const response = await fetch(`${API_BASE}/auth/login`, {
+               method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ code: 'health-check' })
+             });
+
+                document.getElementById('systemStatus').innerHTML =
+                 '<span class="status online">✓ 后端服务运行中</span>';
+            } catch (error) {
+             document.getElementById('systemStatus').innerHTML =
+                    '<span class="status offline">✗ 后端服务未启动</span>' +
+               '<p style="margin-top: 10px; color: #666;">请先启动后端服务: cd backend && mvn spring-boot:run</p>';
+          }
+        }
+
+        // 模拟登录
+        async function login() {
+            const nickname = document.getElementById('nickname').value;
+            const btn = document.getElementById('loginBtn');
+            btn.innerHTML = '<span class="loading"></span> 登录中...';
+
+            try {
+                const response = await fetch(`${API_BASE}/auth/login`, {
+                 method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+           body: JSON.stringify({
+                        code: 'test-code-' + Date.now(),
+                      nickname: nickname,
+                avatar: 'https://via.placeholder.com/100'
+            })
+                });
+
+           const data = await response.json();
+                const resultDiv = document.getElementById('loginResult');
+                resultDiv.style.display = 'block';
+
+             if (data.code === 200) {
+                 token = data.data.token;
+               localStorage.setItem('token', token);
+                  resultDiv.className = 'result success';
+                resultDiv.textContent = '✓ 登录成功！\n\n' + JSON.stringify(data.data, null, 2);
+              loadUserInfo();
+                } else {
+            resultDiv.className = 'result error';
+                resultDiv.textContent = '✗ 登录失败：' + data.message;
+                }
+            } catch (error) {
+                document.getElementById('loginResult').className = 'result error';
+                document.getElementById('loginResult').textContent = '✗ 请求失败：' + error.message;
+         document.getElementById('loginResult').style.display = 'block';
+            } finally {
+                btn.textContent = '模拟登录';
+            }
+     }
+
+        // 加载用户信息
+        async function loadUserInfo() {
+            try {
+                const response = await fetch(`${API_BASE}/user/quota`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+
+             if (data.code === 200) {
+                  document.getElementById('availableCount').textContent = data.data.availableCount;
+               document.getElementById('dailyUsed').textContent = data.data.dailyUsed;
+
+                  const userResponse = await fetch(`${API_BASE}/user/info`, {
+                 headers: { 'Authorization': `Bearer ${token}` }
+                    });
+             const userData = await userResponse.json();
+                 if (userData.code === 200) {
+                      document.getElementById('totalUsed').textContent = userData.data.totalUsed;
+                }
+            }
+    } catch (error) {
+                console.error('加载用户信息失败', error);
+            }
+        }
+
+        // 自定义生成
+        async function generateCustom() {
+            if (!token) {
+           alert('请先登录');
+                return;
+            }
+
+          const inputContent = document.getElementById('customInput').value;
+            const style = document.getElementById('customStyle').value;
+         const wordCount = parseInt(document.getElementById('customWordCount').value);
+
+          if (!inputContent.trim()) {
+                alert('请输入文案主题');
+                return;
+       }
+
+        const btn = document.getElementById('generateBtn');
+        btn.innerHTML = '<span class="loading"></span> 生成中...';
+
+            try {
+          const response = await fetch(`${API_BASE}/generation/custom`, {
+              method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                     'Authorization': `Bearer ${token}`
+                  },
+                    body: JSON.stringify({ inputContent, style, wordCount })
+                });
+
+              const data = await response.json();
+                const resultDiv = document.getElementById('customResult');
+                resultDiv.style.display = 'block';
+
+                if (data.code === 200) {
+                    resultDiv.className = 'result success';
+                    resultDiv.textContent = '✓ 生成成功！\n\n' + data.data;
+                  loadUserInfo();
+           } else {
+                resultDiv.className = 'result error';
+                 resultDiv.textContent = '✗ 生成失败：' + data.message;
+                }
+            } catch (error) {
+            document.getElementById('customResult').className = 'result error';
+              document.getElementById('customResult').textContent = '✗ 请求失败：' + error.message;
+                document.getElementById('customResult').style.display = 'block';
+            } finally {
+            btn.textContent = '生成文案';
+            }
+        }
+
+        // 显示工具对话框
+      function showToolDialog(toolType) {
+            currentTool = toolType;
+          const dialog = document.getElementById('toolDialog');
+            const label = document.getElementById('toolLabel');
+            const extraFields = document.getElementById('toolExtraFields');
+
+            dialog.style.display = 'block';
+          document.getElementById('toolInput').value = '';
+            document.getElementById('toolResult').style.display = 'none';
+
+            const toolNames = {
+                polish: '文案润色',
+                expand: '内容扩写',
+                simplify: '内容精简',
+          continue: '智能续写',
+            imitate: '爆款仿写',
+                reduce: '内容降重',
+                name: '智能起名',
+                keywords: '关键词提取'
+            };
+
+            label.textContent = toolNames[toolType] + ' - 输入内容';
+
+        // 根据工具类型添加额外字段
+          extraFields.innerHTML = '';
+            if (toolType === 'expand' || toolType === 'simplify' || toolType === 'continue') {
+                extraFields.innerHTML = `
+                  <div class="form-group">
+                  <label>目标字数</label>
+               <input type="number" id="targetWordCount" value="500" min="100" max="5000">
+                    </div>
+                `;
+       } else if (toolType === 'imitate') {
+              extraFields.innerHTML = `
+                 <div class="form-group">
+                  <label>参考爆款文案</label>
+                    <textarea id="referenceContent" placeholder="输入要模仿的爆款文案"></textarea>
+               </div>
+                `;
+            } else if (toolType === 'name') {
+                label.textContent = '行业/定位';
+             extraFields.innerHTML = `
+              <div class="form-group">
+                 <label>关键词</label>
+                        <input type="text" id="keywords" placeholder="例如：科技、创新、智能">
+           </div>
+                `;
+            }
+        }
+
+        // 使用AI工具
+      async function useTool() {
+            if (!token) {
+                alert('请先登录');
+         return;
+            }
+
+            const inputContent = document.getElementById('toolInput').value;
+            if (!inputContent.trim()) {
+                alert('请输入内容');
+                return;
+       }
+
+        const requestData = {
+                toolType: currentTool,
+                inputContent: inputContent
+            };
+
+          // 添加额外参数
+            const targetWordCount = document.getElementById('targetWordCount');
+          if (targetWordCount) {
+            requestData.targetWordCount = parseInt(targetWordCount.value);
+        }
+
+            const referenceContent = document.getElementById('referenceContent');
+       if (referenceContent) {
+                requestData.referenceContent = referenceContent.value;
+            }
+
+            const keywords = document.getElementById('keywords');
+            if (keywords) {
+        requestData.referenceContent = keywords.value;
+            }
+
+            const btn = document.getElementById('toolBtn');
+            btn.innerHTML = '<span class="loading"></span> 处理中...';
+
+          try {
+                const response = await fetch(`${API_BASE}/generation/tool`, {
+            method: 'POST',
+                  headers: {
+                    'Content-Type': 'application/json',
+                   'Authorization': `Bearer ${token}`
+                 },
+                  body: JSON.stringify(requestData)
+                });
+
+          const data = await response.json();
+              const resultDiv = document.getElementById('toolResult');
+                resultDiv.style.display = 'block';
+
+           if (data.code === 200) {
+               resultDiv.className = 'result success';
+                    resultDiv.textContent = '✓ 处理成功！\n\n' + data.data;
+                  loadUserInfo();
+                } else {
+                resultDiv.className = 'result error';
+                    resultDiv.textContent = '✗ 处理失败：' + data.message;
+             }
+            } catch (error) {
+                document.getElementById('toolResult').className = 'result error';
+                document.getElementById('toolResult').textContent = '✗ 请求失败：' + error.message;
+                document.getElementById('toolResult').style.display = 'block';
+            } finally {
+          btn.textContent = '执行';
+            }
+        }
+
+    // 加载生成记录
+        async function loadRecords() {
+            if (!token) {
+         alert('请先登录');
+              return;
+            }
+
+            const btn = document.getElementById('recordsBtn');
+            btn.innerHTML = '<span class="loading"></span> 加载中...';
+
+            try {
+                const response = await fetch(`${API_BASE}/record/list?page=1&size=10`, {
+            headers: { 'Authorization': `Bearer ${token}` }
+                });
+
+                const data = await response.json();
+              const resultDiv = document.getElementById('recordsResult');
+            resultDiv.style.display = 'block';
+
+              if (data.code === 200) {
+                    resultDiv.className = 'result success';
+                    if (data.data.records && data.data.records.length > 0) {
+               resultDiv.textContent = '✓ 最近10条记录：\n\n' +
+                         JSON.stringify(data.data.records, null, 2);
+                    } else {
+                    resultDiv.textContent = '暂无生成记录';
+                 }
+                } else {
+                  resultDiv.className = 'result error';
+             resultDiv.textContent = '✗ 加载失败：' + data.message;
+           }
+            } catch (error) {
+                document.getElementById('recordsResult').className = 'result error';
+                document.getElementById('recordsResult').textContent = '✗ 请求失败：' + error.message;
+        document.getElementById('recordsResult').style.display = 'block';
+            } finally {
+            btn.textContent = '查看记录';
+          }
+        }
+
+        // 看广告领次数
+        async function watchAd() {
+            if (!token) {
+          alert('请先登录');
+                return;
+            }
+
+         const btn = document.getElementById('adBtn');
+            btn.innerHTML = '<span class="loading"></span> 观看中...';
+
+            try {
+              const response = await fetch(`${API_BASE}/user/ad-reward`, {
+              method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}` }
+         });
+
+                const data = await response.json();
+                const resultDiv = document.getElementById('adResult');
+         resultDiv.style.display = 'block';
+
+                if (data.code === 200) {
+           resultDiv.className = 'result success';
+                    resultDiv.textContent = '✓ 观看成功！获得3次生成次数';
+               loadUserInfo();
+              } else {
+              resultDiv.className = 'result error';
+                 resultDiv.textContent = '✗ 失败：' + data.message;
+                }
+            } catch (error) {
+                document.getElementById('adResult').className = 'result error';
+           document.getElementById('adResult').textContent = '✗ 请求失败：' + error.message;
+             document.getElementById('adResult').style.display = 'block';
+            } finally {
+          btn.textContent = '观看广告';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+# 后端
+backend/target/
+backend/.env
+backend/logs/
+
+# 管理后台
+admin-web/node_modules/
+admin-web/dist/
+admin-web/.env
+
+# 小程序
+miniprogram/node_modules/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 日志
+*.log

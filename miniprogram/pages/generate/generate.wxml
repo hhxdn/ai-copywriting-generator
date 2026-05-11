@@ -1,0 +1,35 @@
+<view class="container">
+  <view class="form-section">
+    <view class="form-item">
+      <text class="label">输入内容</text>
+      <textarea class="textarea" placeholder="请输入文案主题或需求描述"
+                value="{{inputContent}}" bindinput="onInputChange" maxlength="500" />
+    </view>
+
+    <view class="form-item">
+    <text class="label">文案风格</text>
+      <picker mode="selector" range="{{styles}}" bindchange="onStyleChange">
+      <view class="picker">{{style}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+   <text class="label">字数要求</text>
+      <picker mode="selector" range="{{wordCounts}}" bindchange="onWordCountChange">
+        <view class="picker">{{wordCount}}字</view>
+      </picker>
+    </view>
+
+    <button class="generate-btn" bindtap="onGenerate" loading="{{loading}}">
+      {{loading ? '生成中...' : '生成文案'}}
+    </button>
+  </view>
+
+  <view class="result-section" wx:if="{{result}}">
+    <view class="result-header">
+      <text class="result-title">生成结果</text>
+   <button class="copy-btn" bindtap="onCopy">复制</button>
+    </view>
+    <view class="result-content">{{result}}</view>
+  </view>
+</view>

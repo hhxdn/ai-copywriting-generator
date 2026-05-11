@@ -1,0 +1,41 @@
+<view class="container">
+  <view class="quota-card">
+    <view class="quota-info">
+      <text class="quota-label">今日剩余次数</text>
+      <text class="quota-value">{{quota.availableCount}}</text>
+    </view>
+    <view class="quota-detail">
+      <text>每日{{quota.dailyLimit}}次 | 已用{{quota.dailyUsed}}次</text>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">场景分类</view>
+    <view class="category-grid">
+      <view class="category-item" wx:for="{{categories}}" wx:key="id"
+            bindtap="onCategoryTap" data-id="{{item.id}}">
+        <text class="category-icon">{{item.icon}}</text>
+        <text class="category-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">热门模板</view>
+    <view class="template-list">
+      <view class="template-item" wx:for="{{hotTemplates}}" wx:key="id"
+            bindtap="onTemplateTap" data-id="{{item.id}}">
+        <view class="template-title">{{item.title}}</view>
+        <view class="template-desc">{{item.description}}</view>
+        <view class="template-footer">
+          <text class="use-count">使用{{item.useCount}}次</text>
+       <text class="vip-tag" wx:if="{{item.isVip}}">会员</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="custom-btn" bindtap="onCustomGenerate">
+    <text>自定义生成</text>
+  </view>
+</view>
